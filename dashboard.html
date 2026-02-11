@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ms">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard Sistem Kehadiran MRSM Sultan Azlan Shah">
+    <title>Dashboard | Sistem Kehadiran</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logos">
+                <img src="mara.jpg" alt="Logo MARA" class="sidebar-logo">
+                <img src="mrsm.jpg" alt="Logo MRSM" class="sidebar-logo">
+            </div>
+            <div class="sidebar-title">
+                <h1>Sistem Kehadiran</h1>
+                <p>MRSM Sultan Azlan Shah</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-list">
+                <li class="nav-item active" data-page="kelas">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">Kehadiran Kelas</span>
+                    </a>
+                    <div class="curve-top"></div>
+                    <div class="curve-bottom"></div>
+                </li>
+                <li class="nav-item" data-page="koko">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">⚽</span>
+                        <span class="nav-text">Kehadiran Koko</span>
+                    </a>
+                    <div class="curve-top"></div>
+                    <div class="curve-bottom"></div>
+                </li>
+                <li class="nav-item" data-page="pg">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📖</span>
+                        <span class="nav-text">Kehadiran PG</span>
+                    </a>
+                    <div class="curve-top"></div>
+                    <div class="curve-bottom"></div>
+                </li>
+                <li class="nav-item" data-page="analisis">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Analisis Kehadiran</span>
+                    </a>
+                    <div class="curve-top"></div>
+                    <div class="curve-bottom"></div>
+                </li>
+                <li class="nav-item" data-page="laporan">
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">📄</span>
+                        <span class="nav-text">Laporan</span>
+                    </a>
+                    <div class="curve-top"></div>
+                    <div class="curve-bottom"></div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">K</div>
+                <div class="user-details">
+                    <span class="user-name">Khairee</span>
+                    <span class="user-role">Pengguna</span>
+                </div>
+            </div>
+            <a href="index.html" class="logout-btn">
+                <span>🚪</span> Log Keluar
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="content-header">
+            <h2 class="page-title" id="page-title">Kehadiran Kelas</h2>
+            <div class="header-date">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="page-container">
+            <!-- Kehadiran Kelas Page -->
+            <section class="page active" id="page-kelas">
+                <!-- Selection Controls -->
+                <div class="content-card selection-card">
+                    <h3>📋 Rekod Kehadiran Kelas</h3>
+                    <div class="date-range-row">
+                        <div class="selection-group">
+                            <label for="kelas-waktu-mula">⏰ Waktu Mula</label>
+                            <input type="time" id="kelas-waktu-mula" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="kelas-waktu-tamat">⏰ Waktu Tamat</label>
+                            <input type="time" id="kelas-waktu-tamat" class="form-control">
+                        </div>
+                    </div>
+                    <div class="selection-grid">
+                        <div class="selection-group">
+                            <label for="attendance-date">📅 Tarikh</label>
+                            <input type="date" id="attendance-date" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="attendance-day">📆 Hari</label>
+                            <input type="text" id="attendance-day" class="form-control" readonly placeholder="Auto">
+                        </div>
+                        <div class="selection-group">
+                            <label for="tingkatan-select">🎓 Tingkatan</label>
+                            <select id="tingkatan-select" class="form-control">
+                                <option value="">-- Pilih Tingkatan --</option>
+                                <option value="1">Tingkatan 1</option>
+                                <option value="2">Tingkatan 2</option>
+                                <option value="3">Tingkatan 3</option>
+                                <option value="4">Tingkatan 4</option>
+                                <option value="5">Tingkatan 5</option>
+                            </select>
+                        </div>
+                        <div class="selection-group">
+                            <label for="kelas-select">🏫 Kelas</label>
+                            <select id="kelas-select" class="form-control" disabled>
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="attendance-stats" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total">0</span>
+                            <span class="stat-label">Jumlah Pelajar</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-hadir">0</span>
+                            <span class="stat-label">Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-tidak-hadir">0</span>
+                            <span class="stat-label">Tidak Hadir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student List -->
+                <div class="content-card" id="student-list-card" style="display: none;">
+                    <div class="card-header-row">
+                        <h3>📝 Senarai Pelajar</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-small btn-outline" id="btn-all-hadir">✅ Semua Hadir</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table attendance-table" id="student-table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">Bil</th>
+                                    <th width="15%">No Maktab</th>
+                                    <th width="35%">Nama Pelajar</th>
+                                    <th width="15%">Status</th>
+                                    <th width="30%">Sebab (Jika Tidak Hadir)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-tbody">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary btn-save" id="btn-save-attendance" disabled>
+                            💾 Simpan Kehadiran
+                        </button>
+                        <p class="save-note" id="save-note"></p>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="content-card empty-state" id="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>Pilih Tarikh, Tingkatan & Kelas</h3>
+                    <p>Sila pilih tarikh, tingkatan dan kelas untuk memaparkan senarai pelajar.</p>
+                </div>
+            </section>
+
+            <!-- Kehadiran Koko Page -->
+            <section class="page" id="page-koko">
+                <!-- Selection Controls -->
+                <div class="content-card selection-card">
+                    <h3>📋 Rekod Kehadiran Kokurikulum</h3>
+                    <div class="date-range-row">
+                        <div class="selection-group">
+                            <label for="koko-waktu-mula">⏰ Waktu Mula</label>
+                            <input type="time" id="koko-waktu-mula" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="koko-waktu-tamat">⏰ Waktu Tamat</label>
+                            <input type="time" id="koko-waktu-tamat" class="form-control">
+                        </div>
+                    </div>
+                    <div class="selection-grid koko-grid">
+                        <div class="selection-group">
+                            <label for="koko-attendance-date">📅 Tarikh</label>
+                            <input type="date" id="koko-attendance-date" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="koko-attendance-day">📆 Hari</label>
+                            <input type="text" id="koko-attendance-day" class="form-control" readonly
+                                placeholder="Auto">
+                        </div>
+                        <div class="selection-group">
+                            <label for="koko-activity-select">⚽ Kelab/BU/Sukan</label>
+                            <select id="koko-activity-select" class="form-control" disabled>
+                                <option value="">-- Pilih Kelab/BU/Sukan --</option>
+                                <!-- Options will be loaded from Google Sheet -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="koko-attendance-stats" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="koko-stat-total">0</span>
+                            <span class="stat-label">Jumlah Ahli</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="koko-stat-hadir">0</span>
+                            <span class="stat-label">Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="koko-stat-tidak-hadir">0</span>
+                            <span class="stat-label">Tidak Hadir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student List -->
+                <div class="content-card" id="koko-student-list-card" style="display: none;">
+                    <div class="card-header-row">
+                        <h3>📝 Senarai Ahli</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-small btn-outline" id="koko-btn-all-hadir">✅ Semua Hadir</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table attendance-table" id="koko-student-table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">Bil</th>
+                                    <th width="15%">No Maktab</th>
+                                    <th width="35%">Nama Pelajar</th>
+                                    <th width="15%">Status</th>
+                                    <th width="30%">Sebab (Jika Tidak Hadir)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="koko-student-tbody">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary btn-save" id="koko-btn-save-attendance" disabled>
+                            💾 Simpan Kehadiran
+                        </button>
+                        <p class="save-note" id="koko-save-note"></p>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="content-card empty-state" id="koko-empty-state">
+                    <div class="empty-icon">⚽</div>
+                    <h3>Pilih Tarikh & Aktiviti Kokurikulum</h3>
+                    <p>Sila pilih tarikh dan aktiviti kokurikulum untuk memaparkan senarai ahli.</p>
+                </div>
+            </section>
+
+            <!-- Kehadiran PG Page -->
+            <section class="page" id="page-pg">
+                <!-- Selection Controls -->
+                <div class="content-card selection-card">
+                    <h3>📋 Rekod Kehadiran PG</h3>
+                    <div class="date-range-row">
+                        <div class="selection-group">
+                            <label for="pg-waktu-mula">⏰ Waktu Mula</label>
+                            <input type="time" id="pg-waktu-mula" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="pg-waktu-tamat">⏰ Waktu Tamat</label>
+                            <input type="time" id="pg-waktu-tamat" class="form-control">
+                        </div>
+                    </div>
+                    <div class="selection-grid">
+                        <div class="selection-group">
+                            <label for="pg-attendance-date">📅 Tarikh</label>
+                            <input type="date" id="pg-attendance-date" class="form-control">
+                        </div>
+                        <div class="selection-group">
+                            <label for="pg-attendance-day">📆 Hari</label>
+                            <input type="text" id="pg-attendance-day" class="form-control" readonly placeholder="Auto">
+                        </div>
+                        <div class="selection-group">
+                            <label for="pg-tingkatan-select">🎓 Tingkatan</label>
+                            <select id="pg-tingkatan-select" class="form-control">
+                                <option value="">-- Pilih Tingkatan --</option>
+                                <option value="1">Tingkatan 1</option>
+                                <option value="2">Tingkatan 2</option>
+                                <option value="3">Tingkatan 3</option>
+                                <option value="4">Tingkatan 4</option>
+                                <option value="5">Tingkatan 5</option>
+                            </select>
+                        </div>
+                        <div class="selection-group">
+                            <label for="pg-kelas-select">🏫 Kelas</label>
+                            <select id="pg-kelas-select" class="form-control" disabled>
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="pg-attendance-stats" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pg-stat-total">0</span>
+                            <span class="stat-label">Jumlah Pelajar</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pg-stat-hadir">0</span>
+                            <span class="stat-label">Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="pg-stat-tidak-hadir">0</span>
+                            <span class="stat-label">Tidak Hadir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student List -->
+                <div class="content-card" id="pg-student-list-card" style="display: none;">
+                    <div class="card-header-row">
+                        <h3>📝 Senarai Pelajar PG</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn-small btn-outline" id="pg-btn-all-hadir">✅ Semua Hadir</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table attendance-table" id="pg-student-table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">Bil</th>
+                                    <th width="15%">No Maktab</th>
+                                    <th width="35%">Nama Pelajar</th>
+                                    <th width="15%">Status</th>
+                                    <th width="30%">Sebab (Jika Tidak Hadir)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pg-student-tbody">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-primary btn-save" id="pg-btn-save-attendance" disabled>
+                            💾 Simpan Kehadiran
+                        </button>
+                        <p class="save-note" id="pg-save-note"></p>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="content-card empty-state" id="pg-empty-state">
+                    <div class="empty-icon">📖</div>
+                    <h3>Pilih Tarikh, Tingkatan & Kelas</h3>
+                    <p>Sila pilih tarikh, tingkatan dan kelas untuk memaparkan senarai pelajar PG.</p>
+                </div>
+            </section>
+
+            <!-- Analisis Kehadiran Page -->
+            <section class="page" id="page-analisis">
+                <!-- Filter Selection Card -->
+                <div class="content-card selection-card">
+                    <h3>📊 Analisis Kehadiran Bulanan</h3>
+                    <div class="selection-grid analisis-grid">
+                        <div class="selection-group">
+                            <label for="analisis-jenis">📋 Jenis Kehadiran</label>
+                            <select id="analisis-jenis" class="form-control">
+                                <option value="">-- Pilih Jenis --</option>
+                                <option value="kelas">Kehadiran Kelas</option>
+                                <option value="pg">Kehadiran PG</option>
+                                <option value="koko">Kehadiran Koko</option>
+                            </select>
+                        </div>
+                        <div class="selection-group">
+                            <label for="analisis-bulan">📅 Bulan</label>
+                            <select id="analisis-bulan" class="form-control" disabled>
+                                <option value="">-- Pilih Bulan --</option>
+                                <option value="1">Januari</option>
+                                <option value="2">Februari</option>
+                                <option value="3">Mac</option>
+                                <option value="4">April</option>
+                                <option value="5">Mei</option>
+                                <option value="6">Jun</option>
+                                <option value="7">Julai</option>
+                                <option value="8">Ogos</option>
+                                <option value="9">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Disember</option>
+                            </select>
+                        </div>
+                        <!-- Tingkatan (for Kelas/PG) -->
+                        <div class="selection-group" id="analisis-tingkatan-group" style="display: none;">
+                            <label for="analisis-tingkatan">🎓 Tingkatan</label>
+                            <select id="analisis-tingkatan" class="form-control">
+                                <option value="">-- Pilih Tingkatan --</option>
+                                <option value="1">Tingkatan 1</option>
+                                <option value="2">Tingkatan 2</option>
+                                <option value="3">Tingkatan 3</option>
+                                <option value="4">Tingkatan 4</option>
+                                <option value="5">Tingkatan 5</option>
+                            </select>
+                        </div>
+                        <!-- Kelas (for Kelas/PG) -->
+                        <div class="selection-group" id="analisis-kelas-group" style="display: none;">
+                            <label for="analisis-kelas-select">🏫 Kelas</label>
+                            <select id="analisis-kelas-select" class="form-control" disabled>
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+                        <!-- Aktiviti (for Koko) -->
+                        <div class="selection-group" id="analisis-aktiviti-group" style="display: none;">
+                            <label for="analisis-aktiviti">⚽ Kelab/BU/Sukan</label>
+                            <select id="analisis-aktiviti" class="form-control">
+                                <option value="">-- Pilih Aktiviti --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="analisis-action-container">
+                        <button class="btn btn-analisis-papar" id="btn-papar-analisis" disabled>
+                            <span class="btn-icon">🔍</span>
+                            <span class="btn-text">Papar Data Analisis</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="content-card" id="analisis-loading" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-icon">⏳</div>
+                        <h3>Memuatkan Data Analisis...</h3>
+                        <p>Sila tunggu, data sedang diambil dari Google Sheet.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Grid for Monthly Analysis -->
+                <div class="stats-grid" id="analisis-monthly-stats" style="display: none;">
+                    <div class="stat-card highlight-green">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="analisis-total-pelajar">0</span>
+                            <span class="stat-label">Jumlah Pelajar</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-blue">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="analisis-peratus">0%</span>
+                            <span class="stat-label">Peratus Kehadiran</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-purple">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="analisis-total-hadir">0</span>
+                            <span class="stat-label">Jumlah Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-orange">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="analisis-total-tidak">0</span>
+                            <span class="stat-label">Jumlah Tidak Hadir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Table Card -->
+                <div class="content-card" id="analisis-result-card" style="display: none;">
+                    <div class="card-header-row">
+                        <h3 id="analisis-result-title">📋 Senarai Kehadiran</h3>
+                    </div>
+                    <p class="card-subtitle" id="analisis-result-subtitle">Rekod kehadiran pelajar untuk bulan yang
+                        dipilih</p>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Bil</th>
+                                    <th>No Maktab</th>
+                                    <th>Nama Pelajar</th>
+                                    <th>Hadir</th>
+                                    <th>Tidak Hadir</th>
+                                    <th>Peratus</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="analisis-result-tbody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Empty State - Initial -->
+                <div class="content-card empty-state" id="analisis-empty-initial">
+                    <div class="empty-icon">📊</div>
+                    <h3>Pilih Kriteria Analisis</h3>
+                    <p>Sila pilih jenis kehadiran, bulan, dan kriteria lain untuk memaparkan analisis.</p>
+                </div>
+
+                <!-- Empty State - No Data -->
+                <div class="content-card empty-state" id="analisis-empty-nodata" style="display: none;">
+                    <div class="empty-icon">📭</div>
+                    <h3>Tiada Data Kehadiran</h3>
+                    <p>Tiada rekod kehadiran ditemui untuk kriteria yang dipilih.</p>
+                </div>
+            </section>
+
+            <!-- Laporan Page -->
+            <section class="page" id="page-laporan">
+                <!-- Filter Selection Card -->
+                <div class="content-card selection-card">
+                    <h3>📄 Jana Laporan Kehadiran</h3>
+                    <p class="card-subtitle">Pilih kriteria untuk menjana laporan dalam format PDF</p>
+
+                    <div class="selection-grid laporan-grid">
+                        <div class="selection-group">
+                            <label for="laporan-jenis">📋 Jenis Kehadiran</label>
+                            <select id="laporan-jenis" class="form-control">
+                                <option value="">-- Pilih Jenis --</option>
+                                <option value="kelas">Kehadiran Kelas</option>
+                                <option value="pg">Kehadiran PG</option>
+                                <option value="koko">Kehadiran Koko</option>
+                            </select>
+                        </div>
+                        <div class="selection-group">
+                            <label for="laporan-tarikh">📅 Tarikh</label>
+                            <input type="date" id="laporan-tarikh" class="form-control" disabled>
+                        </div>
+                        <!-- Tingkatan (for Kelas/PG) -->
+                        <div class="selection-group" id="laporan-tingkatan-group" style="display: none;">
+                            <label for="laporan-tingkatan">🎓 Tingkatan</label>
+                            <select id="laporan-tingkatan" class="form-control">
+                                <option value="">-- Pilih Tingkatan --</option>
+                                <option value="1">Tingkatan 1</option>
+                                <option value="2">Tingkatan 2</option>
+                                <option value="3">Tingkatan 3</option>
+                                <option value="4">Tingkatan 4</option>
+                                <option value="5">Tingkatan 5</option>
+                            </select>
+                        </div>
+                        <!-- Kelas (for Kelas/PG) -->
+                        <div class="selection-group" id="laporan-kelas-group" style="display: none;">
+                            <label for="laporan-kelas-select">🏫 Kelas</label>
+                            <select id="laporan-kelas-select" class="form-control" disabled>
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+                        <!-- Aktiviti (for Koko) -->
+                        <div class="selection-group" id="laporan-aktiviti-group" style="display: none;">
+                            <label for="laporan-aktiviti">⚽ Kelab/BU/Sukan</label>
+                            <select id="laporan-aktiviti" class="form-control">
+                                <option value="">-- Pilih Aktiviti --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="laporan-action-container">
+                        <button class="btn btn-laporan-preview" id="btn-preview-laporan" disabled>
+                            <span class="btn-icon">📋</span>
+                            <span class="btn-text">Papar Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="content-card" id="laporan-loading" style="display: none;">
+                    <div class="empty-state">
+                        <div class="empty-icon">⏳</div>
+                        <h3>Memuatkan Data...</h3>
+                        <p>Sila tunggu, data sedang diambil dari Google Sheet.</p>
+                    </div>
+                </div>
+
+                <!-- Preview Stats -->
+                <div class="stats-grid" id="laporan-preview-stats" style="display: none;">
+                    <div class="stat-card highlight-green">
+                        <div class="stat-icon">�</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="laporan-total-pelajar">0</span>
+                            <span class="stat-label">Jumlah Pelajar</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-blue">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="laporan-total-hadir">0</span>
+                            <span class="stat-label">Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-orange">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="laporan-total-tidak">0</span>
+                            <span class="stat-label">Tidak Hadir</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight-purple">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="laporan-peratus">0%</span>
+                            <span class="stat-label">Peratus Kehadiran</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Table Card -->
+                <div class="content-card" id="laporan-preview-card" style="display: none;">
+                    <div class="card-header-row">
+                        <div>
+                            <h3 id="laporan-preview-title">📋 Pratonton Laporan</h3>
+                            <p class="card-subtitle" id="laporan-preview-subtitle">Rekod kehadiran</p>
+                        </div>
+                        <div class="laporan-generate-actions">
+                            <button class="btn btn-generate-pdf" id="btn-generate-pdf">
+                                <span class="btn-icon">�</span>
+                                <span class="btn-text">Jana PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="laporan-preview-table">
+                            <thead>
+                                <tr>
+                                    <th>Bil</th>
+                                    <th>No Maktab</th>
+                                    <th>Nama Pelajar</th>
+                                    <th>Status</th>
+                                    <th>Sebab</th>
+                                </tr>
+                            </thead>
+                            <tbody id="laporan-preview-tbody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Empty State - Initial -->
+                <div class="content-card empty-state" id="laporan-empty-initial">
+                    <div class="empty-icon">📄</div>
+                    <h3>Pilih Kriteria Laporan</h3>
+                    <p>Sila pilih jenis kehadiran, tarikh, dan kriteria lain untuk menjana laporan.</p>
+                </div>
+
+                <!-- Empty State - No Data -->
+                <div class="content-card empty-state" id="laporan-empty-nodata" style="display: none;">
+                    <div class="empty-icon">📭</div>
+                    <h3>Tiada Data Kehadiran</h3>
+                    <p>Tiada rekod kehadiran ditemui untuk kriteria yang dipilih.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

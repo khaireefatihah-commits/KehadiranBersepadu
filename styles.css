@@ -1,0 +1,351 @@
+/* ============================
+   MRSM Sultan Azlan Shah
+   Sistem Kehadiran - Login Page
+   ============================ */
+
+/* CSS Variables - MRSM Theme */
+:root {
+    --primary-blue: #1e3a5f;
+    --primary-blue-dark: #0f1f33;
+    --primary-blue-light: #2a4a73;
+    --secondary-gold: #FFD700;
+    --secondary-gold-dark: #b8860b;
+    --text-white: #ffffff;
+    --text-dark: #1a1a2e;
+    --glass-bg: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.25);
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: url('backgroundsas.jpeg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+/* Background Overlay */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(30, 58, 95, 0.7) 0%,
+            rgba(15, 31, 51, 0.75) 100%);
+    z-index: -1;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Logo Section */
+.logo-section {
+    text-align: center;
+    color: var(--text-white);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.logos-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 15px;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.3));
+    animation: pulse 3s ease-in-out infinite;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.school-name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 5px;
+}
+
+.school-subtitle {
+    font-size: 0.95rem;
+    font-weight: 400;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+.school-tagline {
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--secondary-gold);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px -12px var(--shadow-color);
+    padding: 35px 30px;
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.card-title {
+    color: var(--text-white);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.card-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* Login Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    opacity: 0.9;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--secondary-gold);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+}
+
+/* Button - Liquid Fill Effect */
+.btn {
+    width: 100%;
+    padding: 16px 24px;
+    border: 2px solid var(--secondary-gold);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    background: transparent;
+    color: var(--secondary-gold);
+    z-index: 1;
+    transition: color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(135deg, var(--secondary-gold), var(--secondary-gold-dark));
+    z-index: -1;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0 0 10px 10px;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at center bottom,
+            rgba(255, 255, 255, 0.3) 0%,
+            transparent 60%);
+    z-index: -1;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.btn:hover {
+    color: var(--text-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+}
+
+.btn:hover::before {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.btn:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+    animation: liquidWave 1.5s ease-in-out infinite;
+}
+
+.btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.btn-primary {
+    border-color: var(--secondary-gold);
+    color: var(--secondary-gold);
+    text-shadow: none;
+}
+
+.btn-primary:hover {
+    color: var(--text-dark);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes liquidWave {
+
+    0%,
+    100% {
+        transform: translateX(-25%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-25%) translateY(-5px);
+    }
+}
+
+/* Footer */
+.footer {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .school-name {
+        font-size: 1.3rem;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .login-card {
+        padding: 25px 20px;
+    }
+}
